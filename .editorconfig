@@ -1,0 +1,45 @@
+# EditorConfig is awesome: https://EditorConfig.org
+# This file controls formatting for `dotnet format` and most C# IDEs
+# (Visual Studio, VS Code + C# extension, Rider).
+
+# Stop looking in parent folders for other .editorconfig files
+root = true
+
+# ============================
+# All files
+# ============================
+[*]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+# ============================
+# C# files
+# ============================
+[*.cs]
+indent_size = 2
+tab_width = 2
+
+#### Brace / new-line style ####
+# none  = brace on same line as declaration (K&R style)
+# all   = brace on its own new line (Allman style, C# default)
+csharp_new_line_before_open_brace = none
+csharp_new_line_before_else = false
+csharp_new_line_before_catch = false
+csharp_new_line_before_finally = false
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_members_in_anonymous_types = true
+csharp_new_line_between_query_expression_clauses = true
+
+# ============================
+# Other file types (optional)
+# ============================
+[*.{csproj,props,targets,config,xml,xaml}]
+indent_size = 2
+
+[*.{json,yml,yaml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false

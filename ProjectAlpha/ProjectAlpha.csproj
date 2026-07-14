@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Platforms>AnyCPU</Platforms>
+        <MonoGameExtendedPipelineReferencePath>$(MSBuildThisFileDirectory)pipeline-references</MonoGameExtendedPipelineReferencePath>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*">
+            <PrivateAssets>All</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="MonoGame.Extended" Version="6.0.0" />
+        <PackageReference Include="MonoGame.Extended.Content.Pipeline" Version="6.0.0" />
+        <PackageReference Include="Myra" Version="1.6.2" />
+        <PackageReference Include="StoryBoardFlow" Version="0.0.10" />
+        <PackageReference Include="SimpleTiles" Version="0.0.7" />
+    </ItemGroup>
+</Project>
