@@ -6,82 +6,85 @@ using StoryBoardFlow;
 using scene.menu;
 using MonoGame.Extended;
 using MonoGame.Extended.ViewportAdapters;
+using ProjectAlpha.scene;
 
-namespace game {
-  public class WarTank : Game {
-    public static float zoom = 0.0f;
-    GraphicsDeviceManager graphics;
-    MainMenu mainMenu;
-    GamePlay gamePlay;
-    SceneManager sceneManager;
-    OrthographicCamera camera;
+namespace ProjectAlpha;
 
-    public WarTank() {
-      Content.RootDirectory = "Content";
-      graphics = new GraphicsDeviceManager(this) {
-        IsFullScreen = false
-      };
-      WindowWidth = 800;
-      WindowHeight = 600;
-    }
+public class WarTank : Game {
+  private const float Zoom = 0.0f;
+  GraphicsDeviceManager graphics;
+  MainMenu mainMenu;
+  GamePlay gamePlay;
+  SceneManager sceneManager;
+  OrthographicCamera camera;
+  private const int VirtualWidth = 128;
+  private const int VirtualHeight = 90;
 
-    protected override void Initialize() {
-      // prepare screen
-      graphics.PreferredBackBufferWidth = WindowWidth;
-      graphics.PreferredBackBufferHeight = WindowHeight;
-      graphics.ApplyChanges();
+  public WarTank() {
+    Content.RootDirectory = "Content";
+    graphics = new GraphicsDeviceManager(this) {
+      IsFullScreen = false
+    };
+    WindowWidth = 1024;
+    WindowHeight = 720;
+  }
 
-      // create camera
-      var viewportAdapter = new BoxingViewportAdapter(Window, GraphicsDevice, WindowWidth, WindowHeight);
-      camera = new OrthographicCamera(viewportAdapter);
-      camera.ZoomOut(zoom);
+  protected override void Initialize() {
+    // prepare screen
+    graphics.PreferredBackBufferWidth = WindowWidth;
+    graphics.PreferredBackBufferHeight = WindowHeight;
+    graphics.ApplyChanges();
 
-      // adjust camera position
-      var minimumCameraWidthPosition = Math.Abs(camera.BoundingRectangle.X);
-      var minimumCameraHeightPosition = Math.Abs(camera.BoundingRectangle.Y);
-      camera.Position = new Vector2(minimumCameraWidthPosition, minimumCameraHeightPosition);
+    // create camera
+    var viewportAdapter = new BoxingViewportAdapter(Window, GraphicsDevice, VirtualWidth, VirtualHeight);
+    camera = new OrthographicCamera(viewportAdapter);
+    camera.ZoomOut(Zoom);
 
-      // Config SceneManager
-      sceneManager = new SceneManager(this);
-      mainMenu = new MainMenu("main_menu");
-      gamePlay = new GamePlay("game_play", camera);
+    // adjust camera position
+    var minimumCameraWidthPosition = Math.Abs(camera.BoundingRectangle.X);
+    var minimumCameraHeightPosition = Math.Abs(camera.BoundingRectangle.Y);
+    camera.Position = new Vector2(minimumCameraWidthPosition, minimumCameraHeightPosition);
 
-      Components.Add(sceneManager);
-      sceneManager.AddScene(mainMenu.SceneKey, mainMenu);
-      sceneManager.AddScene(gamePlay.SceneKey, gamePlay);
+    // Config SceneManager
+    sceneManager = new SceneManager(this);
+    mainMenu = new MainMenu("main_menu");
+    gamePlay = new GamePlay("game_play", camera);
 
-      IsMouseVisible = true;
-      base.Initialize();
-    }
+    Components.Add(sceneManager);
+    sceneManager.AddScene(mainMenu.SceneKey, mainMenu);
+    sceneManager.AddScene(gamePlay.SceneKey, gamePlay);
 
-    protected override void LoadContent() {
-    }
+    IsMouseVisible = true;
+    base.Initialize();
+  }
 
-    protected override void BeginRun() {
-      sceneManager.LoadScene(mainMenu.SceneKey);
-      base.BeginRun();
-    }
+  protected override void LoadContent() {
+  }
 
-    protected override void Update(GameTime gameTime) {
-      if (Keyboard.GetState().IsKeyDown(Keys.Escape)) {
-        Exit();
-        Process.GetCurrentProcess().Kill();
-      }
-      base.Update(gameTime);
-    }
+  protected override void BeginRun() {
+    sceneManager.LoadScene(mainMenu.SceneKey);
+    base.BeginRun();
+  }
 
-    protected override void Draw(GameTime gameTime) {
-      GraphicsDevice.Clear(Color.Gray);
-
-      base.Draw(gameTime);
-    }
-
-    protected override void OnExiting(object sender, ExitingEventArgs args) {
-      base.OnExiting(sender, args);
+  protected override void Update(GameTime gameTime) {
+    if (Keyboard.GetState().IsKeyDown(Keys.Escape)) {
+      Exit();
       Process.GetCurrentProcess().Kill();
     }
-
-    public int WindowWidth { get; }
-    public int WindowHeight { get; }
+    base.Update(gameTime);
   }
+
+  protected override void Draw(GameTime gameTime) {
+    GraphicsDevice.Clear(Color.Gray);
+
+    base.Draw(gameTime);
+  }
+
+  protected override void OnExiting(object sender, ExitingEventArgs args) {
+    base.OnExiting(sender, args);
+    Process.GetCurrentProcess().Kill();
+  }
+
+  public int WindowWidth { get; }
+  public int WindowHeight { get; }
 }

@@ -1,4 +1,4 @@
-using game;
+using ProjectAlpha;
 
 internal class Program {
   private static void Main(string[] args) {

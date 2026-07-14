@@ -20,6 +20,7 @@ indent_style = space
 [*.cs]
 indent_size = 2
 tab_width = 2
+max_line_length = 100
 
 #### Brace / new-line style ####
 # none  = brace on same line as declaration (K&R style)
